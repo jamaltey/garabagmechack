@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="ring" x1="16" x2="112" y1="12" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1e90ff" />
+      <stop offset="1" stop-color="#00c3ff" />
+    </linearGradient>
+    <linearGradient id="digits" x1="28" x2="98" y1="30" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" />
+      <stop offset="1" stop-color="#d0e8ff" />
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="#020810" stroke="url(#ring)" stroke-width="4" />
+  <circle cx="64" cy="64" r="47" fill="#0a1628" stroke="#17315a" stroke-width="2" />
+  <text
+    x="64"
+    y="34"
+    fill="#f0a500"
+    font-family="Orbitron, Arial, sans-serif"
+    font-size="11"
+    font-weight="800"
+    letter-spacing="2"
+    text-anchor="middle"
+  >
+    MECHACK
+  </text>
+  <text
+    x="64"
+    y="78"
+    fill="url(#digits)"
+    font-family="Orbitron, Arial, sans-serif"
+    font-size="34"
+    font-weight="900"
+    letter-spacing="1"
+    text-anchor="middle"
+  >
+    9030
+  </text>
+  <text
+    x="64"
+    y="98"
+    fill="#1e90ff"
+    font-family="Space Grotesk, Arial, sans-serif"
+    font-size="10"
+    font-weight="700"
+    letter-spacing="2"
+    text-anchor="middle"
+  >
+    BAKU FRC
+  </text>
+</svg>

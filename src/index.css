@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+
+:root {
+  --primary: #1e90ff;
+  --secondary: #00c3ff;
+  --accent: #f0a500;
+  --dark: #050d1a;
+  --darker: #020810;
+  --card: #0a1628;
+  --card-2: #0d1f3c;
+  --text: #d0e8ff;
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-deep: var(--dark);
+  --color-deeper: var(--darker);
+  --color-panel: var(--card);
+  --color-panel-2: var(--card-2);
+  --color-copy: var(--text);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top, rgba(30, 144, 255, 0.12), transparent 34%),
+    radial-gradient(circle at 80% 8%, rgba(240, 165, 0, 0.08), transparent 18%), var(--dark);
+  color: var(--text);
+  font-family: var(--font-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(30, 144, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 144, 255, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 90%);
+  opacity: 0.55;
+  z-index: 0;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+::selection {
+  background: rgba(30, 144, 255, 0.28);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(2, 8, 16, 0.9);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(30, 144, 255, 0.32);
+}
+
+.particle-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cursor-glow {
+  position: fixed;
+  left: -999px;
+  top: -999px;
+  z-index: 80;
+  height: 300px;
+  width: 300px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(30, 144, 255, 0.09) 0%,
+    rgba(30, 144, 255, 0.04) 28%,
+    transparent 70%
+  );
+  filter: blur(8px);
+  transition:
+    left 0.08s linear,
+    top 0.08s linear;
+}
+
+.hero-ring {
+  animation: ringPulse 3s ease-in-out infinite;
+}
+
+.hero-emblem {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.ticker-track {
+  animation: tickerScroll 26s linear infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 40px rgba(30, 144, 255, 0.35),
+      0 0 100px rgba(30, 144, 255, 0.12);
+  }
+
+  50% {
+    box-shadow:
+      0 0 65px rgba(30, 144, 255, 0.58),
+      0 0 140px rgba(30, 144, 255, 0.22);
+  }
+}
+
+@keyframes ringPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-ring,
+  .hero-emblem,
+  .ticker-track {
+    animation: none !important;
+  }
+
+  .reveal,
+  .reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
